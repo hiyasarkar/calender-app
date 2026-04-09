@@ -89,48 +89,51 @@ export default function Calendar() {
   return (
     <div className="w-full max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <button
-          onClick={() => setCurrentDate(subMonths(currentDate, 1))}
-          className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20"
-        >
-          ◀
-        </button>
+      <div className="flex items-center justify-center gap-6 mb-6">
+  
+  {/* LEFT ARROW */}
+  <button
+    onClick={() => setCurrentDate(subMonths(currentDate, 1))}
+    className="text-2xl text-gray-700 hover:scale-110 transition cursor-pointer"
+  >
+    ‹
+  </button>
 
-        <h2 className="text-xl md:text-2xl font-bold tracking-widest text-gray-800 uppercase">
-          {format(currentDate, "MMMM yyyy")}
-        </h2>
+  {/* MONTH PILL */}
+  <div className="px-6 py-2  text-gray-800 font-medium text-sm md:text-base">
+    {format(currentDate, "MMMM")} {format(currentDate, "yyyy")}
+  </div>
 
-        <button
-          onClick={() => setCurrentDate(addMonths(currentDate, 1))}
-          className="px-3 py-1 rounded-lg bg-gray-200 hover:bg-gray-300 text-black"
-        >
-          ▶
-        </button>
-      </div>
+  {/* RIGHT ARROW */}
+  <button
+    onClick={() => setCurrentDate(addMonths(currentDate, 1))}
+    className="text-2xl text-gray-700 hover:scale-110 transition cursor-pointer"
+  >
+    ›
+  </button>
+</div>
 
-      {/* Layout */}
-      {/* <div className="flex flex-col md:flex-row gap-6"> */}
-        {/* IMAGE */}
         <div className="relative w-full h-64 md:h-80">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={monthIndex}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4 }}
-          className="relative h-full w-full"
-        >
-          <Image
-            src={monthImages[monthIndex]}
-            alt="calendar"
-            fill
-            className="object-cover"
-          />
-        </motion.div>
-      </AnimatePresence>
-    </div>
+  <AnimatePresence mode="wait">
+    <motion.div
+      key={monthIndex}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+      className="relative h-56 md:h-72"
+    >
+      <Image
+        src={monthImages[monthIndex]}
+        alt="calendar"
+        fill
+        className="object-cover object-[50%_20%]"
+      />
+    </motion.div>
+  </AnimatePresence>
+
+  <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-b from-transparent to-white"></div>
+</div>
 
         {/* RIGHT */}
         <div className="md:w-2/3 flex flex-col gap-4 md:mt-8 ">
